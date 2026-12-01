@@ -95,6 +95,148 @@ class linkedList:
             itr=itr.next
         print(llstr)
 
+class DoublyNode:
+    def __init__(self,data=None,next=None,prev=None):
+        self.data=data
+        self.next=next
+        self.prev=prev
+
+class DoublyLinkedList:
+    def __init__(self):
+        self.head=None 
+        self.tail=None
+
+    def print_forward(self):
+        if self.head==None:
+            print("The list is empty")
+            return
+        itr=self.head
+        dllstr=''
+        while  itr:
+            dllstr+=str(itr.data) + "<-->"
+            itr=itr.next
+        print(dllstr)
+    def print_backward(self):
+        if self.tail==None:
+            print("The list is empty")
+            return
+        itr=self.tail
+        dllstr=''
+        while itr:
+            dllstr+=str(itr.data)+"<-->"
+            itr=itr.prev 
+        print(dllstr)
+
+    def insert_at_beginning(self, data):
+        node=DoublyNode(data, next=self.head)
+        if self.head is not None:
+            self.head.prev=node
+        self.head=node
+        if self.tail==None:
+            self.tail=node
+            
+    def insert_at_end(self,data):
+        node=DoublyNode(data, prev=self.tail)
+        if self.tail is not None:
+            self.tail.next=node
+        self.tail=node
+        if self.head==None:
+            self.head=node
+            
+    def insert_values(self, data_list):#if we want to create a whole new doubly linked list from the list of values, we can un comment the commented two lines below
+        #self.head=None
+        #self.tail=None
+        for i in data_list:
+            self.insert_at_beginning(i)
+            #self.insert_at_end(i) #if we want to add at the ending or create a list without disrupting the order given 
+        return
+    def get_length(self):
+        if self.head==None:
+            return 0
+        itr=self.head
+        count=0 
+        while itr:
+            count+=1
+            itr=itr.next
+        #print("Length: ",count) #it is possible but since we want to use its value in other methods lke remove_at we dont do this
+        return count 
+        
+    def remove_at(self, index):
+        if index<0 or index>=self.get_length():
+            raise Exception("invalid index!!!")
+        if index==0:
+            self.head.next.prev=None
+            self.head=self.head.next
+            return
+        if index==self.get_length()-1:
+            self.tail.prev.next=None
+            self.tail=self.tail.prev
+        if self.head==self.tail:
+            return
+        count=0
+        itr=self.head
+        while itr:
+            if count==index:
+                itr.prev.next=itr.next
+                itr.next.prev=itr.prev
+                return
+            count+=1
+            itr=itr.next
+    
+    def insert_at(self,index,data):
+        count=0 
+        itr=self.head
+        if index<0 or index>self.get_length():
+            raise Exception("invalid index!!!")
+        if index==0:
+            self.insert_at_beginning(data) 
+            return
+        if index==self.get_length():
+            self.insert_at_end(data) 
+            return
+        while itr:
+            if count==index:
+                node=DoublyNode(data, next=itr, prev=itr.prev)
+                itr.prev.next=node
+                itr.prev=node
+                return
+            count+=1
+            itr=itr.next
+            
+    def insert_after_value(self, data_after,data_insert):
+        itr=self.head
+        count=0
+        while itr:
+            if itr.data==data_after:
+                if count==self.get_length()-1:
+                    node=DoublyNode(data_insert,prev=self.tail)
+                    self.tail.next=node#order matters when we do such kind of assignments, in this case for example, first we should do the old self.tail.next=node then do self,tail=node,  but if we do the reverse we set self.tail=node then when we do self.tail.next=node we are making it self as the next of it self(node)                  
+                    self.tail=node                
+                    return
+                node=DoublyNode(data_insert, next=itr.next, prev=itr)
+                itr.next=node
+                itr.next.prev=node
+                return
+            count+=1
+            itr=itr.next
+    def remove_by_value(self, data):
+        itr=self.head
+        count=0 
+        while itr:
+            if itr.data==data:
+                if itr==self.head:
+                    itr.next.prev=None
+                    self.head=itr.next
+                    return
+                if itr==self.tail:
+                    itr.prev.next=None
+                    self.tail=itr.prev
+                    return
+                itr.next.prev=itr.prev
+                itr.prev.next=itr.next
+                return
+            itr=itr.next
+            
 
             
     
@@ -121,4 +263,30 @@ if __name__=='__main__':#in other files the name would be the name of the specif
     ll.insert_after_value("figs", "biscuit")
     ll.print()
     ll.remove_by_value("orange")
-    ll.print()          
+    ll.print()
+    
+    dll=DoublyLinkedList() 
+    dll.print_forward()
+    dll.print_backward()
+    dll.insert_at_beginning(5)
+    dll.print_forward()
+    dll.insert_at_end(6)
+    dll.print_forward()
+    dll.print_backward() 
+    dll.insert_values([1,2,3,4])
+    dll.print_forward()
+    print("Length: ",dll.get_length())
+    dll.remove_at(2)
+    dll.print_forward()
+    dll.remove_at(4)
+    dll.print_forward()
+    dll.insert_at(2, 7)
+    dll.print_forward()
+    dll.insert_at(4,9)
+    dll.print_forward()
+    dll.insert_at(6,"small")#we can put different data types in one
+    dll.print_forward()
+    dll.insert_after_value("small",8)
+    dll.print_forward()
+    dll.remove_by_value("small")
+    dll.print_forward()           
