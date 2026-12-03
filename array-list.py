@@ -245,6 +245,7 @@ class CircularLinkedList:
     def __init__(self):#we can do __init__(self, head=None, tail=None) and then do, self.head=head and self.tail=tail which would have the same effect but the one already used is already cleaner
         self.head=None
         self.tail=None
+
         
     def insert_at_beginning(self, data):
         if self.head==None:
@@ -360,6 +361,16 @@ class CircularLinkedList:
                 itr.next=itr.next.next
                 return
             itr=itr.next
+            
+    def get_next(self, data):
+        itr=self.head
+        while itr:
+            if itr== self.tail:
+                return self.head.data
+            if itr.data==data:
+                return itr.next.data
+            itr=itr.next
+        return None
           
     def print(self):
         if self.head==None:
@@ -456,6 +467,8 @@ if __name__=='__main__':#in other files the name would be the name of the specif
     cll.print()
     cll.remove_by_value(98)
     cll.print()
+    print(cll.get_next(10))
+    
 
     
 
