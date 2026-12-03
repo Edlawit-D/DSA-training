@@ -237,9 +237,153 @@ class DoublyLinkedList:
                 return
             itr=itr.next
             
-
+class CircularNode:
+    def __init__(self, data=None, next=None):
+        self.data=data
+        self.next=next
+class CircularLinkedList:
+    def __init__(self):#we can do __init__(self, head=None, tail=None) and then do, self.head=head and self.tail=tail which would have the same effect but the one already used is already cleaner
+        self.head=None
+        self.tail=None
+        
+    def insert_at_beginning(self, data):
+        if self.head==None:
+            node=CircularNode(data,next=None)
+            self.head=node
+            self.tail=self.head
+            self.tail.next=self.head
+            return
+        node=CircularNode(data, next=self.head)
+        self.tail.next=node
+        self.head=node
+        
+        
+    def insert_at_end(self,data):
+            if self.head==None:
+                node=CircularNode(data)
+                self.head=node
+                self.tail=self.head #self.tail=node #also do the same
+                self.tail.next=self.head #or else I can do node=CircularNode(data,self.head) and omit this line of code
+                return
+            node=CircularNode(data, self.head)
+            self.tail.next=node
+            self.tail=node
             
+    def insert_values(self, data_list):
+        #self.head=None #to form a whole new cicular linkeddlist
+        for i in data_list:
+            self.insert_at_end(i)#if we want to reverse the order of our data list, use insert_beginning
     
+    def get_length(self):
+        count=0 
+        itr=self.head
+        while itr:
+            count+=1
+            itr=itr.next
+            if itr==self.head:
+                break
+        return count
+    
+    def remove_at(self, index):
+        if index<0 or index>=self.get_length():
+            raise Exception("invalid index!")
+        if index==0 and self.get_length()==1:
+            return
+        if index==0:
+            self.tail.next=self.head.next
+            self.head=self.head.next
+            return
+        count=0 
+        itr=self.head
+        while itr:
+            if count+1==index:
+                if itr.next==self.tail:
+                    itr.next=self.head
+                    self.tail=itr
+                    return
+                itr.next=itr.next.next
+                return
+            count+=1
+            itr=itr.next
+            
+    def insert_at(self,index,data):
+        if index<0 or index>self.get_length():
+            raise Exception("invalid index!!!")
+        if self.head==None:
+            self.insert_at_beginning() 
+            return
+        if index==0:
+            node=CircularNode(data, next=self.head)
+            self.head=node
+            self.tail.next=node
+            return
+        count=0 
+        itr=self.head
+        while itr:
+            if count+1==index:
+                if itr==self.tail:
+                    #node=CircularNode(data, next=self.head)
+                    #self.tail.next=node
+                    #self.tail=node
+                    self.insert_at_end(data)#we can do the above three lines instead but the DRY(dont repeat ur self) rule would be violated
+                    return
+                node=CircularNode(data, next=itr.next)
+                itr.next=node
+                return
+            count+=1
+            itr=itr.next
+    
+    def insert_after_value(self, data_after, data_insert):
+        count=0 
+        itr=self.head
+        while itr:
+            if itr.data==data_after:
+                if itr==self.tail:
+                    self.insert_at_end(data_insert)
+                    return
+                node=CircularNode(data_insert, next=itr.next)
+                itr.next=node
+                return
+            itr=itr.next
+    
+    def remove_by_value(self, data):
+        itr=self.head
+        if self.head.data==data:
+            self.tail.next=self.head.next
+            self.head=self.head.next
+            return
+        while itr:
+            if itr.next.data==data:
+                if itr.next==self.tail:
+                    itr.next=self.head
+                    self.tail=itr
+                itr.next=itr.next.next
+                return
+            itr=itr.next
+          
+    def print(self):
+        if self.head==None:
+            print("the list is empty!!!")
+            return
+        crstr=''
+        itr=self.head
+        while itr:
+            crstr+=str(itr.data)+"-->"
+            if itr==self.tail:
+                #print (crstr) #if wee had this instead of the break statement below, it would never stop iterating the value we entered again and again 
+                break#with this setup if we dont have a break statement(having the print statement outside the loop), since the loop never stops running the print statement will never be reached so instead of iterating through all this when we get to the tail braking it with showing that the tail.next=self.head would be the best option
+            #even for a music player once it finishes a lap(gets to the last music), it should notify the user, but unlike singly linked lists, the last would point to the first music, so if the user hits next it will automatically start displaying the musics starting from the head
+            itr=itr.next
+        print (crstr+"(head)")
+        
+        #in the code below, the second way can be used (as the while block) for the function print(), but since it just prints the head after the tail, it creates ambiguity to the users whether there were two same values in a list or what as a non technical random user
+        #while itr.next:
+            #crstr+=str(itr.data)+"-->"
+            #itr=itr.next----first way--this is just the way of displaying it, because mostly we want the list loook like singly linked while displaying or printing values, we dont have to explain to the user that is circular list, instead we would use its cicularity in the method "next" where unlike singly linked lists tail with its next value as None,we will have the next value for the tail in circular list as the head 
+            #if itr==self.head:
+                #break  
+            #itr=itr.next----second way
+        #print(crstr)
         
             
 #This is the test block(below)
@@ -289,4 +433,30 @@ if __name__=='__main__':#in other files the name would be the name of the specif
     dll.insert_after_value("small",8)
     dll.print_forward()
     dll.remove_by_value("small")
-    dll.print_forward()           
+    dll.print_forward() 
+    
+    
+    cll=CircularLinkedList() 
+    cll.insert_at_beginning(5)
+    cll.print()   
+    cll.insert_at_end(7)   
+    cll.print()
+    cll.insert_at_beginning(4)
+    cll.print() 
+    cll.insert_values([1,2,3,4])  
+    cll.print()
+    dll=CircularLinkedList()
+    print("Length: ",dll.get_length())
+    print("Length: ",cll.get_length())
+    cll.remove_at(6)
+    cll.print()
+    cll.insert_at(6,10)
+    cll.print()
+    cll.insert_after_value(10,98)
+    cll.print()
+    cll.remove_by_value(98)
+    cll.print()
+
+    
+
+    
