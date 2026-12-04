@@ -289,6 +289,7 @@ class CircularLinkedList:
         if index<0 or index>=self.get_length():
             raise Exception("invalid index!")
         if index==0 and self.get_length()==1:
+            self.head=self.tail=None
             return
         if index==0:
             self.tail.next=self.head.next
@@ -311,7 +312,7 @@ class CircularLinkedList:
         if index<0 or index>self.get_length():
             raise Exception("invalid index!!!")
         if self.head==None:
-            self.insert_at_beginning() 
+            self.insert_at_beginning(data) 
             return
         if index==0:
             node=CircularNode(data, next=self.head)
@@ -348,6 +349,10 @@ class CircularLinkedList:
             itr=itr.next
     
     def remove_by_value(self, data):
+        if self.head==None:
+            return
+        if self.head.data==data and self.get_length()==1:
+            self.head=self.tail=None
         itr=self.head
         if self.head.data==data:
             self.tail.next=self.head.next
@@ -358,6 +363,7 @@ class CircularLinkedList:
                 if itr.next==self.tail:
                     itr.next=self.head
                     self.tail=itr
+                    return
                 itr.next=itr.next.next
                 return
             itr=itr.next
@@ -365,8 +371,6 @@ class CircularLinkedList:
     def get_next(self, data):
         itr=self.head
         while itr:
-            if itr== self.tail:
-                return self.head.data
             if itr.data==data:
                 return itr.next.data
             itr=itr.next
