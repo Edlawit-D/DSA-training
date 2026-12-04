@@ -83,6 +83,21 @@ class linkedList:
                 itr.next=itr.next.next 
                 break
             itr=itr.next
+            
+    def reverse_list(self):
+        if self.head==None:
+            return None
+        if self.get_length()==1:
+            return self
+        prev=None
+        current=self.head
+        self.tail=self.head
+        while current: 
+            nxt=current.next
+            current.next=prev
+            prev=current
+            current=nxt
+        self.head=prev
     
     def print(self):
         if self.head==None:
@@ -404,6 +419,7 @@ class CircularLinkedList:
 #This is the test block(below)
 #when we do import this class and its methods to another file, the actions done within it like the ones that got printed wil get printed there, even if we want just the class structure and the methods to borrow to avoid this we do protect this file with the following line:
 if __name__=='__main__':#in other files the name would be the name of the specific class if we want to run it, but in the direct file wehre it got defined the name is defined as __main__, so if we use that instead of running all the things run at the previous file it will just borrow the classes it want
+    print("singly linkedlist")
     ll=linkedList()
     ll.insert_at_beginning(5)
     ll.insert_at_beginning(6)
@@ -423,7 +439,10 @@ if __name__=='__main__':#in other files the name would be the name of the specif
     ll.print()
     ll.remove_by_value("orange")
     ll.print()
+    ll.reverse_list()
+    ll.print()
     
+    print("doubly linkedlist")
     dll=DoublyLinkedList() 
     dll.print_forward()
     dll.print_backward()
@@ -450,7 +469,7 @@ if __name__=='__main__':#in other files the name would be the name of the specif
     dll.remove_by_value("small")
     dll.print_forward() 
     
-    
+    print("circular linkedlist")
     cll=CircularLinkedList() 
     cll.insert_at_beginning(5)
     cll.print()   
