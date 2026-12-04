@@ -97,7 +97,7 @@ class linkedList:
             current.next=prev
             prev=current
             current=nxt
-        self.head=prev
+        self.head=prev#if we didn't do this one, the headis still the old head and it doesnt know hwich one to take as a head or it doesnt know the new head so the other elements would point backwards(the arrow would flip) but the head is still the old one and the next for the old one is set as None, so it will just print self.head(old)--> but when we show the new head it will set its value there and the arrows are fliped so it will be reversed
     
     def print(self):
         if self.head==None:
@@ -251,6 +251,9 @@ class DoublyLinkedList:
                 itr.prev.next=itr.next
                 return
             itr=itr.next
+            
+    def reverse_list(self):
+        
             
 class CircularNode:
     def __init__(self, data=None, next=None):
