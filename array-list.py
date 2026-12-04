@@ -141,6 +141,18 @@ class DoublyLinkedList:
             dllstr+=str(itr.data)+"<-->"
             itr=itr.prev 
         print(dllstr)
+        
+    def reverse_list(self):#to actually enable even print_forward print the reversed version, infact print_backward doesnt make the list reversed, the tail is the tail and the head is the ead it is just the display method, but reverse is making tail=head and head=tail
+        if self.head==None:
+            return None
+        if self.get_length()==1:
+            return self
+        current=self.head
+        while current:
+            current.next,current.prev=current.prev,current.next
+            current=current.prev#cause the previous is already set to the next we are refering the next value here, then set the next values prev and next values to the next and prev values respectively.
+        self.head, self.tail=self.tail,self.head#here we should specify the head and tail as we should specify the head on the singly and the tail.next at the circular linked list
+        
 
     def insert_at_beginning(self, data):
         node=DoublyNode(data, next=self.head)
@@ -251,9 +263,6 @@ class DoublyLinkedList:
                 itr.prev.next=itr.next
                 return
             itr=itr.next
-            
-    def reverse_list(self):
-        
             
 class CircularNode:
     def __init__(self, data=None, next=None):
@@ -393,6 +402,24 @@ class CircularLinkedList:
                 return itr.next.data
             itr=itr.next
         return None
+    
+    def reverse_list(self):
+        if self.head==None:
+            return None
+        if self.get_length()==1:
+            return self
+        prev=None
+        current=self.head
+        self.tail=self.head
+        while current: 
+            nxt=current.next
+            current.next=prev
+            prev=current
+            current=nxt
+            if current==self.head:
+                break
+        self.head=prev
+        self.tail.next=self.head
           
     def print(self):
         if self.head==None:
@@ -471,6 +498,9 @@ if __name__=='__main__':#in other files the name would be the name of the specif
     dll.print_forward()
     dll.remove_by_value("small")
     dll.print_forward() 
+    dll.reverse_list() 
+    dll.print_forward()
+    dll.print_backward()
     
     print("circular linkedlist")
     cll=CircularLinkedList() 
@@ -494,6 +524,8 @@ if __name__=='__main__':#in other files the name would be the name of the specif
     cll.remove_by_value(98)
     cll.print()
     print(cll.get_next(10))
+    cll.reverse_list() 
+    cll.print()
     
 
     
